@@ -44,14 +44,26 @@ fi
 
 echo
 echo "== upload =="
-wr r2 object put "$BUCKET/$KEY" --file "$SRC" \
+# --remote is not optional. Without it wrangler writes to the local
+# simulator, the verify step below reads that same local copy back, the
+# digests match, and the script reports success while the real bucket
+# stays empty. That happened. The guard after this catches it if a
+# future wrangler changes the default again.
+OUT=$(wr r2 object put "$BUCKET/$KEY" --remote --file "$SRC" \
   --content-type application/zstd \
-  --cache-control "public, max-age=31536000, immutable" || exit 1
+  --cache-control "public, max-age=31536000, immutable" 2>&1) || { echo "$OUT"; exit 1; }
+echo "$OUT"
+if printf '%s' "$OUT" | grep -qi "Resource location: local"; then
+  echo "
+ABORT: that went to the local simulator, not to R2. Nothing was
+published. The bucket is untouched." >&2
+  exit 1
+fi
 
 echo
 echo "== verify what actually landed =="
 TMP=$(mktemp -d)
-wr r2 object get "$BUCKET/$KEY" --file "$TMP/$KEY" >/dev/null 2>&1 || {
+wr r2 object get "$BUCKET/$KEY" --remote --file "$TMP/$KEY" >/dev/null 2>&1 || {
   echo "could not read it back" >&2; rm -rf "$TMP"; exit 1; }
 BACK=$(sha_of "$TMP/$KEY")
 rm -rf "$TMP"
