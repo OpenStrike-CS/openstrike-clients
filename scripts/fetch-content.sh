@@ -38,7 +38,7 @@ MAPS_BYTES="60463979"
 # take it down, or decide to stop serving us.
 #
 # Override with OPENSTRIKE_CONTENT_BASE to run against your own mirror.
-CONTENT_DEFAULT="https://pub-b77630cbbfac41c2aa89d43fc6b088f5.r2.dev"
+CONTENT_DEFAULT="https://pub-81a24419f21c4fc7970104b05d7f7ab9.r2.dev"
 CONTENT_BASE="${OPENSTRIKE_CONTENT_BASE:-$CONTENT_DEFAULT}"
 
 INTO="content"

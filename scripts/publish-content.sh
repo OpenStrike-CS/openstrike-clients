@@ -14,7 +14,7 @@
 # account, with R2 enabled on it.
 set -uo pipefail
 
-BUCKET="${OPENSTRIKE_R2_BUCKET:-openstrike-content}"
+BUCKET="${OPENSTRIKE_R2_BUCKET:-openstrike-cs-assets}"
 ACCOUNT="${CLOUDFLARE_ACCOUNT_ID:-}"
 KEY="cstrike-pack.tar.zst"
 
