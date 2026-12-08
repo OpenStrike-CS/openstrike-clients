@@ -21,10 +21,18 @@ set -uo pipefail
 PACK_NAME="cstrike-pack.tar.zst"
 PACK_SHA="247aa1ef854c2df8855e71fb7870b91ade30bce3bea831273c32747783906208"
 PACK_BYTES="164522575"
-# Set in the environment or in .env. Empty on purpose: there is no
-# default host, so a misconfigured checkout cannot silently reach out
-# to somewhere nobody chose.
-CONTENT_BASE="${OPENSTRIKE_CONTENT_BASE:-}"
+# The project's own content host. This default is deliberate and
+# required: someone who clones the repo has to be able to bring the
+# environment up, and that means the script knows where to look without
+# being told.
+#
+# The rule it has to satisfy is "no third-party default", not "no
+# default". This host is ours. Nobody else can rotate the filename,
+# take it down, or decide to stop serving us.
+#
+# Override with OPENSTRIKE_CONTENT_BASE to run against your own mirror.
+CONTENT_DEFAULT=""   # TODO: set to the R2 public URL once the bucket is up
+CONTENT_BASE="${OPENSTRIKE_CONTENT_BASE:-$CONTENT_DEFAULT}"
 
 INTO="content"
 FROM=""
@@ -92,13 +100,17 @@ note "not found"
 # --- 2. storage this project controls ----------------------------------
 step "2. Falling back to the project's own storage"
 [ -z "$CONTENT_BASE" ] && die \
-"No local installation found, and OPENSTRIKE_CONTENT_BASE is not set.
+"No local installation found, and no content host is configured.
 
-There is no third-party fallback on purpose. Either:
+CONTENT_DEFAULT in this script is empty, which means the project's own
+host has not been set up yet. That is a bug in the checkout, not
+something you did wrong.
+
+Meanwhile:
 
   install Counter-Strike 1.6 and run this again, or
   point --from at an existing cstrike directory, or
-  set OPENSTRIKE_CONTENT_BASE to this project's content host.
+  set OPENSTRIKE_CONTENT_BASE to a mirror you control.
 
 See CONTENT.md."
 
