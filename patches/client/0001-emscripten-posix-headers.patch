@@ -1,0 +1,14 @@
+diff --git a/common/interface.cpp b/common/interface.cpp
+index a13a9fd..885e089 100644
+--- a/common/interface.cpp
++++ b/common/interface.cpp
+@@ -17,6 +17,9 @@
+ #elif XASH_APPLE == 1
+ #include <dlfcn.h>
+ #include <unistd.h>
++#elif defined __EMSCRIPTEN__
++#include <dlfcn.h>
++#include <unistd.h>
+ #endif
+ 
+ #if !defined( _WIN32 )
