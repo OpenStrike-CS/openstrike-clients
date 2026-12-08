@@ -1,0 +1,49 @@
+#!/usr/bin/env bash
+#
+# One command, from a clean clone to something you can run.
+#
+#   ./setup [--target macos|linux|windows|web] [--skip-content]
+#
+# Picks your platform if you do not name a target.
+set -uo pipefail
+cd "$(dirname "$0")"
+
+TARGET=""
+SKIP_CONTENT=0
+while [ $# -gt 0 ]; do
+  case "$1" in
+    --target) TARGET="$2"; shift 2 ;;
+    --skip-content) SKIP_CONTENT=1; shift ;;
+    -h|--help) sed -n '2,10p' "$0" | sed 's/^# \{0,1\}//'; exit 0 ;;
+    *) echo "unknown argument: $1" >&2; exit 2 ;;
+  esac
+done
+
+if [ -z "$TARGET" ]; then
+  case "$(uname -s)" in
+    Darwin) TARGET=macos ;;
+    Linux)  TARGET=linux ;;
+    MINGW*|MSYS*|CYGWIN*) TARGET=windows ;;
+    *) echo "cannot tell what platform this is; pass --target" >&2; exit 2 ;;
+  esac
+  echo "target: $TARGET (detected)"
+fi
+
+step() { printf '\n\033[1m==> %s\033[0m\n' "$*"; }
+
+step "Sources"
+scripts/fetch.sh || exit 1
+
+if [ "$SKIP_CONTENT" -eq 0 ]; then
+  step "Game content"
+  scripts/fetch-content.sh || exit 1
+else
+  echo
+  echo "skipping content (--skip-content)"
+fi
+
+step "Build: $TARGET"
+scripts/build.sh "$TARGET" || exit 1
+
+echo
+echo "done. output in out/$TARGET"

@@ -1,0 +1,28 @@
+# Pinned upstream checkouts. Fetched by scripts/fetch.sh, never
+# committed: they are other people's repositories and together they
+# are hundreds of MB.
+/src/
+
+# Build output.
+/out/
+build-web/
+build/
+
+# Game content. Resolved by scripts/fetch-content.sh. Valve's.
+/content/
+*.tar.zst
+*.bsp
+*.wad
+*.mdl
+*.spr
+*.pak
+gamedata.zip
+
+.claude/
+.opencode/
+.DS_Store
+
+# wrangler's local simulator state. It mirrors whatever was uploaded
+# with --remote missing, which in this repo's case was the 164 MB
+# content pack. Nothing here is source.
+.wrangler/

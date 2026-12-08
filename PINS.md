@@ -16,21 +16,26 @@ under the freed name.
 
 ## Current pins
 
+Commits are full 40-character SHAs, not short ones. A short SHA
+cannot be verified: GitHub's API returns 404 for one against a fork,
+and `git fetch origin <short>` is refused outright. Pins that cannot
+be checked by a script are pins nobody checks.
+
 | component | fork | commit | upstream |
 |---|---|---|---|
-| Engine, web | `OpenStrike-CS/xash3d-fwgs` | `1414fc28` | `FWGS/xash3d-fwgs` |
-| Engine, native | `OpenStrike-CS/xash3d-fwgs` | `12203a90` | `FWGS/xash3d-fwgs` |
-| Client, all targets | `OpenStrike-CS/cs16-client` | `1f261dc` | `FWGS/cs16-client` |
+| Engine, web | `OpenStrike-CS/xash3d-fwgs` | `1414fc281b6dc986378ea7ae35086c62d782a865` | `FWGS/xash3d-fwgs` |
+| Engine, native | `OpenStrike-CS/xash3d-fwgs` | `12203a90b8e913bc354cb4785c4c87af8f4b5f8f` | `FWGS/xash3d-fwgs` |
+| Client, all targets | `OpenStrike-CS/cs16-client` | `1f261dc26bcb87d2bd7b5a952fe717b9b918621c` | `FWGS/cs16-client` |
 | └ `3rdparty/mainui_cpp` | submodule | `6d1691e` | |
 | Server engine | `OpenStrike-CS/ReHLDS` | see `server/` | `rehlds/ReHLDS` |
 | Server game | `OpenStrike-CS/ReGameDLL_CS` | see `server/` | `rehlds/ReGameDLL_CS` |
-| Toolchain | `OpenStrike-CS/emsdk` | `a533d4a` | `emscripten-core/emsdk` |
-| SDL | `OpenStrike-CS/SDL` | `7a44b1a` | `libsdl-org/SDL` |
+| Toolchain | `OpenStrike-CS/emsdk` | `a533d4afb7acd6989c49416ebae43c06bb10c87e` | `emscripten-core/emsdk` |
+| SDL | `OpenStrike-CS/SDL` | `7a44b1ab002cee6efa56d3b4c0e146b7fbaed80b` | `libsdl-org/SDL` |
 
 ## Why the client pin is one row and not two
 
 It used to be two. The web client sat at `e30e27c` from 19 September
-and the native client at `1f261dc` from 5 December, eleven weeks apart,
+and the native client at `1f261dc26bcb87d2bd7b5a952fe717b9b918621c` from 5 December, eleven weeks apart,
 with nothing written down to say why.
 
 That is not a configuration, it is a thing nobody noticed. Two targets
