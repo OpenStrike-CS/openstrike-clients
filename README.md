@@ -24,6 +24,20 @@ scripts/      fetch, build, content, pin verification
 
 No sources, no build output, no game content. All three are fetched.
 
+## Documentation
+
+`docs/` is the client console reference: how text becomes action, the
+commands and cvars, the boot-time config order, and where untrusted data
+meets the engine.
+
+```
+docs/console-architecture.md   how the console and config boot order work
+docs/commands-reference.md     commands and cvars, grouped, risky ones flagged
+docs/security-surface.md       where untrusted data enters, and the mitigations
+docs/debugging.md              capturing logs and stack traces on macOS
+docs/generated/                full command and cvar inventories (never hand-edited)
+```
+
 ## We own our inputs
 
 Every upstream is forked into this organization and pinned to a full
