@@ -72,6 +72,12 @@ step "2. Engine  (waf -T release, arm64)"
 # system framework. No -8 here: that flag forces a 64-bit target on an
 # intel host, and arm64 has no 32-bit mode to opt out of. Ported verbatim
 # from the monorepo build (cs16-build-mac).
+# Purge the engine waf build dir before configure. It lives inside the
+# pinned source tree (src/engine-native/build) and is shared by every
+# target, so a prior target's objects (e.g. the Linux container's ELF .o)
+# would reach this target's linker ("unknown file type"/"not a mach-o").
+# distclean forces a clean reconfigure+rebuild for this toolchain.
+( cd src/engine-native && ./waf distclean >/dev/null 2>&1 || true )
 rm -rf "$ENGINE_STAGE"
 ( cd src/engine-native && ./waf configure -T release --sdl-use-pkgconfig ) \
   || die "engine configure failed"

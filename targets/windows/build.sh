@@ -141,6 +141,12 @@ step "2. Engine  (waf -T release, cross -> $HOST)"
 # engine links is the mingw one, found through PKG_CONFIG_PATH above. If the
 # lab finds waf wants an explicit --sdl2=<prefix> or a --enable-* instead,
 # that is the one flag to add here.
+# Purge the engine waf build dir before configure. It lives inside the
+# pinned source tree (src/engine-native/build) and is shared by every
+# target, so a prior target's objects (e.g. the Linux container's ELF .o)
+# would reach this target's linker ("unknown file type"/"not a mach-o").
+# distclean forces a clean reconfigure+rebuild for this toolchain.
+( cd src/engine-native && ./waf distclean >/dev/null 2>&1 || true )
 rm -rf "$ENGINE_STAGE"
 export CC="$HOST-gcc" CXX="$HOST-g++" WINRC="$HOST-windres" AR="$HOST-ar" STRIP="$HOST-strip"
 ( cd src/engine-native && ./waf configure -T release -8 ) \

@@ -159,6 +159,12 @@ step "2. Engine  (waf -T release, $ARCH)"
 # /Library/Frameworks; on Linux waf finds SDL2 through pkg-config already.
 # Ported verbatim from the monorepo build (scripts/build/build.sh).
 EXTRA=(); [ "$ARCH" = amd64 ] && EXTRA=(-8)
+# Purge the engine waf build dir before configure. It lives inside the
+# pinned source tree (src/engine-native/build) and is shared by every
+# target, so a prior target's objects (e.g. the Linux container's ELF .o)
+# would reach this target's linker ("unknown file type"/"not a mach-o").
+# distclean forces a clean reconfigure+rebuild for this toolchain.
+( cd src/engine-native && ./waf distclean >/dev/null 2>&1 || true )
 rm -rf "$ENGINE_STAGE"
 ( cd src/engine-native && ./waf configure -T release "${EXTRA[@]}" ) \
   || die "engine configure failed"
