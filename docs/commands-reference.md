@@ -605,7 +605,7 @@ upload somefile         # client to server push, server policy decides
 ```
 
 `connect` takes `host:port`; the boot probe connected to
-`cs.nostalgia.ar:27037` in `mac/client/xash-last.log` [VERIFIED]. `rcon` needs
+`game.example.com:27037` in `mac/client/xash-last.log` [VERIFIED]. `rcon` needs
 `rcon_password` and `rcon_address`, as its own description says.
 
 ### Demo and screenshots
