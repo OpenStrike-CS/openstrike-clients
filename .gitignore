@@ -26,3 +26,7 @@ gamedata.zip
 # with --remote missing, which in this repo's case was the 164 MB
 # content pack. Nothing here is source.
 .wrangler/
+
+# local secrets, never committed
+.env
+*.env.local
